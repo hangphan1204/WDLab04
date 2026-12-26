@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="BrewBox — sổ tay quản lý công thức pha chế đồ uống bằng JavaScript thuần"
+    />
+    <title>BrewBox | Sổ tay pha chế</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23343d28'/><path d='M8 8h16c0 7-4 9-8 9s-8-2-8-9zM16 17v7M11 24h10' fill='none' stroke='%23d9c08c' stroke-width='1.8' stroke-linecap='round'/></svg>"
+    />
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="js/app.js" defer></script>
+    <script src="js/features.js" defer></script>
+  </head>
+  <body>
+  <!-- Bộ icon nét mảnh dùng chung, gọi bằng <use href="#i-tên"> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8.500 8.500 0 1 1 16 0M12 15l3.500-5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 10 10 5 20 5c0 10-5 15-13 13M5 20c2-5 5-8 9-10"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.500C5 15 3.500 11.500 3.500 9a4.200 4.200 0 0 1 8.500-1.200A4.200 4.200 0 0 1 20.500 9c0 2.500-1.500 6-8.500 10.500z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.500 7V4.500h5V7M7 7l.8 12.500h8.400L17 7"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M4 5h2.500l2 10h9l2-7.500H7.500"/><circle cx="10" cy="19" r="1.200"/><circle cx="16.500" cy="19" r="1.200"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 16H4.500V9.500h15V16H17M7 13.500h10V20H7z"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.500" r="7"/><path d="M12 9.500v4l2.500 1.500M9.500 3.500h5M12 3.500v3"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.500 4-3.500M14 9c.8-1.200 1.700-2 3-2h3M17.500 4.500L20 7l-2.500 2.500M17.500 14.500L20 17l-2.500 2.500"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M6 3.500h12v17H6zM9 8h6M9 12h6M9 16h3.500"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500l10 6.500-10 6.500z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.200-5.100M5 4v4h4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7.500 9L12 4.500 16.500 9M5 20h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 3 3 14 0 17M12 3.500c-3 3-3 14 0 17"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24"><path d="M6 4h12l-1.500 15a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1zM6.700 10h10.600"/></symbol>
+  </svg>
+    <header class="top">
+      <div class="top-inner">
+        <a href="#home" class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h20c0 9-5 11.5-10 11.5S6 15 6 6zM16 17.5V26M10.5 26h11M8 10.5h16"/></svg><span>BrewBox<small>Sổ tay pha chế tại nhà</small></span></a>
+        <nav aria-label="Điều hướng">
+          <a href="#collection">Công thức</a>
+          <a href="#finder">Có gì pha nấy</a>
+          <a href="#menus">Thực đơn</a>
+          <a href="#shopping">Mua sắm</a>
+          <a href="#insights">Thống kê</a>
+          <a href="#discover">Khám phá</a>
+        </nav>
+        <button type="button" id="open-form" class="btn gold"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Thêm công thức</button>
+      </div>
+    </header>
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Có gì pha nấy, pha gì cũng ngon.</h1>
+          <p>Lưu công thức yêu thích, xem trong bếp còn gì để pha và lên thực đơn cho từng dịp.</p>
+          <!-- Mục lục kiểu thực đơn: JavaScript điền tên nhóm và số món -->
+          <ul class="menu-index" id="menu-index"></ul>
+        </div>
+        <div class="spotlight" id="spotlight" aria-live="polite"></div>
+      </section>
+      <div class="wrap">
+      <section class="stats" id="stats" aria-label="Thống kê nhanh"></section>
+      <section class="section" id="collection">
+        <div class="section-heading">
+          <div>
+            <h2>Bộ sưu tập đồ uống</h2>
+            <p>Công thức của bạn được lưu trong trình duyệt.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input
+              id="search"
+              type="search"
+              autocomplete="off"
+              placeholder="Tìm tên món hoặc nguyên liệu… (phím /)"
+              aria-label="Tìm công thức"
+            />
+          </label>
+          <select id="difficulty" aria-label="Độ khó">
+            <option value="all">Mọi độ khó</option>
+            <option>Dễ</option>
+            <option>Vừa</option>
+            <option>Khó</option>
+          </select>
+          <select id="sort" aria-label="Sắp xếp">
+            <option value="new">Mới thêm</option>
+            <option value="name">Tên A–Z</option>
+            <option value="time">Pha nhanh nhất</option>
+          </select>
+          <label class="favorite-filter">
+            <input type="checkbox" id="only-favorites" />
+            Yêu thích
+          </label>
+        </div>
+        <div class="category-row" id="categories" role="group" aria-label="Lọc loại đồ uống"></div>
+        <div id="load-status" class="notice" role="status">Đang tải công thức...</div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <!-- Khung rỗng: JavaScript render các card vào đây -->
+        <div class="grid" id="recipe-grid"></div>
+        <div class="empty" id="empty" hidden>
+          <p>Không có công thức nào khớp. Thử từ khóa khác hoặc xóa bớt bộ lọc.</p>
+          <button type="button" class="mini" id="clear-filters">Xóa bộ lọc</button>
+        </div>
+      </section>
+      <section class="section finder" id="finder">
+        <div class="section-heading">
+          <div>
+            <h2>Có gì pha nấy</h2>
+            <p>Chọn nguyên liệu đang có, BrewBox tìm món pha được và chỉ ra phần còn thiếu.</p>
+          </div>
+          <button type="button" class="btn light" id="clear-pantry">Chọn lại từ đầu</button>
+        </div>
+        <form id="pantry-form" class="inline-form">
+          <label for="pantry-input">Nguyên liệu khác</label>
+          <input id="pantry-input" type="text" autocomplete="off" placeholder="Ví dụ: dứa, sữa tươi" />
+          <button type="submit" class="btn dark">Thêm</button>
+        </form>
+        <div class="pantry" id="pantry" role="group" aria-label="Nguyên liệu đang có"></div>
+        <div class="finder-results" id="finder-results" aria-live="polite"></div>
+      </section>
+      <section class="section" id="menus">
+        <div class="section-heading">
+          <div>
+            <h2>Thực đơn theo dịp</h2>
+            <p>Gom vài món cho một buổi sinh nhật, cuối tuần hay ngày Tết.</p>
+          </div>
+        </div>
+        <form id="menu-form" class="inline-form" novalidate>
+          <label for="menu-name">Tên thực đơn</label>
+          <input id="menu-name" type="text" maxlength="50" autocomplete="off" placeholder="Ví dụ: Tiệc sinh nhật Lan" />
+          <label for="menu-occasion">Dịp</label>
+          <select id="menu-occasion"></select>
+          <button type="submit" class="btn dark" id="menu-submit">Tạo thực đơn</button>
+          <button type="button" class="btn light" id="menu-cancel" hidden>Hủy</button>
+          <small class="form-error" id="menu-error" role="alert"></small>
+        </form>
+        <div class="menu-list" id="menu-list"></div>
+      </section>
+      <section class="shopping section" id="shopping">
+        <div class="section-heading">
+          <div>
+            <h2>Checklist mua nguyên liệu</h2>
+            <p>Chọn món muốn pha, tích vào từng nguyên liệu đã chuẩn bị. Dòng giống nhau được gộp lại.</p>
+          </div>
+          <button type="button" class="btn light" id="clear-shopping">Bỏ chọn tất cả</button>
+        </div>
+        <div id="shopping-list" class="shopping-content"></div>
+      </section>
+      <section class="section" id="insights">
+        <div class="section-heading">
+          <div>
+            <h2>Thống kê đồ uống</h2>
+            <p>Tính lại sau mỗi lần thêm, sửa, xóa hoặc đánh giá.</p>
+          </div>
+        </div>
+        <div class="insights" id="insights-content"></div>
+      </section>
+      <section class="section discover" id="discover">
+        <div class="section-heading">
+          <div>
+            <h2>Khám phá từ TheCocktailDB</h2>
+            <p>Tra cứu đồ uống và thêm công thức vào sổ tay cá nhân.</p>
+          </div>
+        </div>
+        <form id="api-form" class="api-search">
+          <input
+            id="api-query"
+            type="search"
+            aria-label="Tìm trên TheCocktailDB"
+            placeholder="Ví dụ: mojito, lemonade, margarita..."
+            required
+          />
+          <button class="btn dark" type="submit">Tìm công thức</button>
+        </form>
+        <p class="api-tip">
+          Dữ liệu trực tuyến từ TheCocktailDB. Cần Internet; tên món và cách pha là tiếng Anh. Thời gian, độ
+          khó, số ly của món thêm từ đây là ước lượng, bạn có thể bấm Sửa.
+        </p>
+        <div id="api-status" role="status"></div>
+        <div id="api-results" class="api-grid"></div>
+      </section>
+      <section class="section backup" id="backup">
+        <div>
+          <h2>Sao lưu và khôi phục</h2>
+          <p>File JSON gồm công thức, đánh giá, thực đơn và danh sách mua.</p>
+        </div>
+        <div class="backup-actions">
+          <button type="button" class="btn dark" id="export-data"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Xuất file JSON</button>
+          <label class="btn light file-btn"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Nhập file JSON<input type="file" id="import-data" accept="application/json,.json" /></label>
+          <button type="button" class="btn light" id="reset-data"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Khôi phục dữ liệu mẫu</button>
+        </div>
+      </section>
+      </div>
+    </main>
+    <footer><strong>BrewBox</strong> Có gì pha nấy, pha gì cũng ngon.<br />WDLab04, Phan Ngọc Minh Hằng</footer>
+    <!-- Đồng hồ nổi: vẫn thấy sau khi đóng hộp chi tiết -->
+    <div class="timer-float" id="timer-float" role="group" aria-label="Hẹn giờ pha chế" hidden></div>
+    <!-- Chỉ hiện khi in -->
+    <article id="print-area"></article>
+    <dialog id="detail-dialog" class="modal" aria-labelledby="detail-title">
+      <div id="detail-content"></div>
+      <!-- autofocus: hộp thoại mở ra ở đầu nội dung thay vì cuộn tới nút cuối -->
+      <button type="button" class="close" autofocus data-close aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </dialog>
+    <dialog id="form-dialog" class="modal form-modal" aria-labelledby="form-title">
+      <div class="form-head">
+        <h2 id="form-title">Thêm công thức</h2>
+        <p>Những ô có dấu * cần được điền đầy đủ.</p>
+      </div>
+      <form id="recipe-form" novalidate>
+        <input type="hidden" name="id" id="recipe-id" />
+        <fieldset class="form-grid">
+          <legend>Thông tin món</legend>
+          <div class="field full">
+            <label for="name">Tên đồ uống *</label>
+            <input
+              id="name"
+              name="name"
+              autocomplete="off"
+              aria-describedby="error-name"
+              placeholder="Ví dụ: Trà đào cam sả"
+            />
+            <small class="error" data-error="name" id="error-name"></small>
+          </div>
+          <div class="field">
+            <label for="category">Loại đồ uống *</label>
+            <select id="category" name="category" aria-describedby="error-category">
+              <option value="">Chọn loại</option>
+              <option>Trà &amp; cà phê</option>
+              <option>Nước trái cây</option>
+              <option>Mocktail</option>
+              <option>Cocktail</option>
+            </select>
+            <small class="error" data-error="category" id="error-category"></small>
+          </div>
+          <div class="field">
+            <label for="cuisine">Phong cách *</label>
+            <select id="cuisine" name="cuisine" aria-describedby="error-cuisine">
+              <option value="">Chọn phong cách</option>
+              <option>Việt Nam</option>
+              <option>Châu Á</option>
+              <option>Âu Mỹ</option>
+              <option>Khác</option>
+            </select>
+            <small class="error" data-error="cuisine" id="error-cuisine"></small>
+          </div>
+        </fieldset>
+        <fieldset class="form-grid">
+          <legend>Pha chế</legend>
+          <div class="field">
+            <label for="time">Thời gian (phút) *</label>
+            <input
+              id="time"
+              name="time"
+              aria-describedby="error-time"
+              type="number"
+              step="1"
+              inputmode="numeric"
+              min="1"
+              max="1440"
+              placeholder="10"
+            />
+            <small class="error" data-error="time" id="error-time"></small>
+          </div>
+          <div class="field">
+            <label for="difficulty-input">Độ khó *</label>
+            <select id="difficulty-input" name="difficulty" aria-describedby="error-difficulty">
+              <option value="">Chọn độ khó</option>
+              <option>Dễ</option>
+              <option>Vừa</option>
+              <option>Khó</option>
+            </select>
+            <small class="error" data-error="difficulty" id="error-difficulty"></small>
+          </div>
+          <div class="field full">
+            <label for="servings">
+              Số ly:
+              <output id="servings-output">2</output>
+            </label>
+            <input id="servings" name="servings" type="range" min="1" max="10" value="2" />
+          </div>
+          <div class="field full">
+            <label for="ingredients">Nguyên liệu * (mỗi dòng một nguyên liệu)</label>
+            <textarea
+              id="ingredients"
+              name="ingredients"
+              aria-describedby="error-ingredients"
+              rows="4"
+              placeholder="100 ml nước cam&#10;2 muỗng siro đào"
+            ></textarea>
+            <small class="error" data-error="ingredients" id="error-ingredients"></small>
+          </div>
+          <div class="field full">
+            <label for="instructions">Cách pha</label>
+            <textarea
+              id="instructions"
+              name="instructions"
+              rows="3"
+              placeholder="Các bước thực hiện..."
+            ></textarea>
+          </div>
+        </fieldset>
+        <fieldset class="form-grid">
+          <legend>Ảnh minh họa (không bắt buộc)</legend>
+          <div class="field full upload">
+            <div class="upload-preview" id="upload-preview"></div>
+            <div>
+              <input type="hidden" name="imageData" id="image-data" />
+              <label class="btn light file-btn"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Chọn ảnh từ máy<input type="file" id="image-file" accept="image/png,image/jpeg,image/webp" /></label>
+              <button type="button" class="btn light" id="image-remove">Bỏ ảnh</button>
+              <p class="hint" id="image-status" role="status">Ảnh PNG, JPG hoặc WebP, tối đa 10 MB. Ảnh được thu nhỏ trước khi lưu.</p>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="image">Hoặc dán đường dẫn ảnh</label>
+            <input
+              id="image"
+              name="image"
+              aria-describedby="error-image"
+              type="url"
+              placeholder="https://..."
+            />
+            <small class="error" data-error="image" id="error-image"></small>
+          </div>
+        </fieldset>
+        <div class="form-actions">
+          <button type="button" class="btn light" data-close>Hủy</button>
+          <button type="submit" class="btn dark">Lưu công thức</button>
+        </div>
+      </form>
+      <button type="button" class="close" data-close aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite" popover="manual"></div>
+  </body>
+</html>

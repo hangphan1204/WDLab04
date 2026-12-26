@@ -1,0 +1,310 @@
+[
+  {
+    "id": 1,
+    "name": "Trà đào cam sả",
+    "category": "Trà & cà phê",
+    "cuisine": "Việt Nam",
+    "time": 12,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": true,
+    "ingredients": [
+      "2 túi trà đào",
+      "1 quả cam",
+      "2 nhánh sả",
+      "30 ml siro đào",
+      "Đá viên"
+    ],
+    "instructions": "Đập dập sả, hãm cùng túi trà đào trong 5 phút rồi vớt ra. Khuấy siro đào khi trà còn ấm, vắt thêm nửa quả cam. Rót ra ly đầy đá, trang trí bằng vài lát cam.",
+    "emoji": "🍑",
+    "image": "assets/drinks/01-tra-dao-cam-sa.webp"
+  },
+  {
+    "id": 2,
+    "name": "Cà phê sữa đá",
+    "category": "Trà & cà phê",
+    "cuisine": "Việt Nam",
+    "time": 8,
+    "difficulty": "Dễ",
+    "servings": 1,
+    "favorite": false,
+    "ingredients": [
+      "25 g cà phê",
+      "35 ml sữa đặc",
+      "Đá viên"
+    ],
+    "instructions": "Cho cà phê vào phin, châm nước sôi và ủ khoảng 1 phút. Châm thêm nước, chờ cà phê nhỏ giọt hết. Khuấy đều với sữa đặc rồi rót ra ly đầy đá.",
+    "emoji": "☕",
+    "image": "assets/drinks/02-ca-phe-sua-da.webp"
+  },
+  {
+    "id": 3,
+    "name": "Matcha latte",
+    "category": "Trà & cà phê",
+    "cuisine": "Châu Á",
+    "time": 10,
+    "difficulty": "Vừa",
+    "servings": 1,
+    "favorite": true,
+    "ingredients": [
+      "3 g bột matcha",
+      "180 ml sữa tươi",
+      "30 ml nước ấm",
+      "Đá viên"
+    ],
+    "instructions": "Rây bột matcha rồi đánh tan với nước ấm đến khi nổi bọt mịn. Cho đá viên và sữa tươi vào ly. Rót matcha từ từ lên trên để tạo lớp màu.",
+    "emoji": "🍵",
+    "image": "assets/drinks/03-matcha-latte.webp"
+  },
+  {
+    "id": 4,
+    "name": "Nước ép dưa hấu",
+    "category": "Nước trái cây",
+    "cuisine": "Việt Nam",
+    "time": 7,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": [
+      "400 g dưa hấu",
+      "1 quả chanh",
+      "Đá viên"
+    ],
+    "instructions": "Cắt dưa hấu thành miếng nhỏ, bỏ hạt. Xay mịn dưa hấu rồi lọc qua rây. Vắt chanh, khuấy đều và rót ra ly có đá.",
+    "emoji": "🍉",
+    "image": "assets/drinks/04-nuoc-ep-dua-hau.webp"
+  },
+  {
+    "id": 5,
+    "name": "Sinh tố xoài sữa chua",
+    "category": "Nước trái cây",
+    "cuisine": "Châu Á",
+    "time": 9,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": [
+      "1 quả xoài",
+      "1 hũ sữa chua",
+      "100 ml sữa tươi",
+      "Đá viên"
+    ],
+    "instructions": "Gọt xoài, cắt miếng. Xay xoài với sữa chua, sữa tươi và đá đến khi sánh mịn. Rót ra ly và dùng ngay khi còn lạnh.",
+    "emoji": "🥭",
+    "image": "assets/drinks/05-sinh-to-xoai-sua-chua.webp"
+  },
+  {
+    "id": 6,
+    "name": "Virgin Mojito",
+    "category": "Mocktail",
+    "cuisine": "Âu Mỹ",
+    "time": 10,
+    "difficulty": "Dễ",
+    "servings": 1,
+    "favorite": true,
+    "ingredients": [
+      "1 quả chanh",
+      "8 lá bạc hà",
+      "150 ml soda",
+      "15 ml siro đường",
+      "Đá viên"
+    ],
+    "instructions": "Dầm nhẹ chanh với bạc hà và siro đường để ra tinh dầu. Cho đá viên đầy ly. Rót soda từ từ, khuấy một vòng và trang trí bằng lá bạc hà.",
+    "emoji": "🍋",
+    "image": "assets/drinks/06-virgin-mojito.webp"
+  },
+  {
+    "id": 7,
+    "name": "Strawberry Fizz",
+    "category": "Mocktail",
+    "cuisine": "Âu Mỹ",
+    "time": 14,
+    "difficulty": "Vừa",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": [
+      "150 g dâu tây",
+      "200 ml soda",
+      "20 ml siro đường",
+      "Đá viên"
+    ],
+    "instructions": "Dầm dâu tây với siro đường cho ra nước. Múc phần dâu vào ly và thêm đá viên. Rót soda lên trên, khuấy nhẹ trước khi uống.",
+    "emoji": "🍓",
+    "image": "assets/drinks/07-strawberry-fizz.webp"
+  },
+  {
+    "id": 8,
+    "name": "Blueberry Lemonade",
+    "category": "Mocktail",
+    "cuisine": "Âu Mỹ",
+    "time": 15,
+    "difficulty": "Vừa",
+    "servings": 2,
+    "favorite": true,
+    "ingredients": [
+      "100 g việt quất",
+      "2 quả chanh",
+      "250 ml nước lọc",
+      "20 ml mật ong",
+      "Đá viên"
+    ],
+    "instructions": "Dầm việt quất với mật ong. Vắt chanh, thêm nước lọc và khuấy đến khi mật ong tan. Lọc bớt vỏ nếu thích, rót ra ly có đá.",
+    "emoji": "🫐",
+    "image": "assets/drinks/08-blueberry-lemonade.webp"
+  },
+  {
+    "id": 9,
+    "name": "Margarita",
+    "category": "Cocktail",
+    "cuisine": "Âu Mỹ",
+    "time": 8,
+    "difficulty": "Vừa",
+    "servings": 1,
+    "favorite": false,
+    "ingredients": [
+      "45 ml tequila",
+      "20 ml triple sec",
+      "25 ml nước chanh",
+      "Muối viền ly",
+      "Đá viên"
+    ],
+    "instructions": "Quệt chanh lên miệng ly rồi lăn qua muối. Cho tequila, triple sec, nước chanh và đá vào bình lắc. Lắc khoảng 15 giây rồi lọc ra ly.",
+    "emoji": "🍸",
+    "image": "assets/drinks/09-margarita.webp"
+  },
+  {
+    "id": 10,
+    "name": "Espresso Martini",
+    "category": "Cocktail",
+    "cuisine": "Âu Mỹ",
+    "time": 12,
+    "difficulty": "Khó",
+    "servings": 1,
+    "favorite": false,
+    "ingredients": [
+      "40 ml vodka",
+      "30 ml espresso",
+      "20 ml coffee liqueur",
+      "Đá viên"
+    ],
+    "instructions": "Pha espresso và để nguội bớt. Cho espresso, vodka, coffee liqueur và đá vào bình lắc. Lắc mạnh khoảng 15 giây để có lớp bọt rồi lọc ra ly.",
+    "emoji": "🍹",
+    "image": "assets/drinks/10-espresso-martini.webp"
+  },
+  {
+    "id": 11,
+    "name": "Nước cam cà rốt",
+    "category": "Nước trái cây",
+    "cuisine": "Việt Nam",
+    "time": 10,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": [
+      "2 quả cam",
+      "2 củ cà rốt",
+      "10 ml mật ong"
+    ],
+    "instructions": "Gọt vỏ cà rốt, cắt khúc và ép lấy nước. Vắt cam, bỏ hạt. Trộn hai loại nước với mật ong, khuấy đều và dùng ngay.",
+    "emoji": "🍊",
+    "image": "assets/drinks/11-nuoc-cam-ca-rot.webp"
+  },
+  {
+    "id": 12,
+    "name": "Cold Brew cam",
+    "category": "Trà & cà phê",
+    "cuisine": "Âu Mỹ",
+    "time": 30,
+    "difficulty": "Vừa",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": [
+      "200 ml cà phê cold brew chuẩn bị sẵn",
+      "120 ml nước cam",
+      "Đá viên"
+    ],
+    "instructions": "Cho đá viên vào ly rồi rót nước cam. Rót cold brew từ từ lên trên để tạo hai lớp màu. Thời gian không tính công đoạn ủ cold brew.",
+    "emoji": "🧋",
+    "image": "assets/drinks/12-cold-brew-cam.webp"
+  },
+  {
+    "id": 13,
+    "name": "Trà atiso đỏ",
+    "category": "Trà & cà phê",
+    "cuisine": "Việt Nam",
+    "time": 15,
+    "difficulty": "Dễ",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": [
+      "10 g hoa atiso đỏ khô",
+      "400 ml nước nóng",
+      "30 ml mật ong",
+      "1 lát cam",
+      "Đá viên"
+    ],
+    "instructions": "Hãm hoa atiso đỏ với nước nóng trong 10 phút rồi lọc bỏ hoa. Khuấy mật ong khi trà còn ấm. Để nguội, rót ra ly đầy đá và cài lát cam.",
+    "emoji": "🌺",
+    "image": "assets/drinks/13-tra-atiso-do.webp"
+  },
+  {
+    "id": 14,
+    "name": "Soda chanh dây",
+    "category": "Mocktail",
+    "cuisine": "Việt Nam",
+    "time": 8,
+    "difficulty": "Dễ",
+    "servings": 1,
+    "favorite": false,
+    "ingredients": [
+      "2 quả chanh dây",
+      "20 ml siro đường",
+      "180 ml soda",
+      "3 lá bạc hà",
+      "Đá viên"
+    ],
+    "instructions": "Nạo ruột chanh dây vào ly, thêm siro đường và khuấy đều. Cho đá viên rồi rót soda từ từ. Trang trí bằng lá bạc hà.",
+    "emoji": "🍹",
+    "image": "assets/drinks/14-soda-chanh-day.webp"
+  },
+  {
+    "id": 15,
+    "name": "Virgin Piña Colada",
+    "category": "Mocktail",
+    "cuisine": "Âu Mỹ",
+    "time": 10,
+    "difficulty": "Vừa",
+    "servings": 2,
+    "favorite": false,
+    "ingredients": [
+      "200 g dứa",
+      "120 ml nước cốt dừa",
+      "60 ml sữa tươi",
+      "20 ml siro đường",
+      "Đá viên"
+    ],
+    "instructions": "Cắt nhỏ dứa và để lạnh. Xay mịn dứa với nước cốt dừa, sữa tươi, siro và đá. Rót ra ly, cài một miếng dứa lên miệng ly.",
+    "emoji": "🍍",
+    "image": "assets/drinks/15-virgin-pina-colada.webp"
+  },
+  {
+    "id": 16,
+    "name": "Cacao nóng quế",
+    "category": "Trà & cà phê",
+    "cuisine": "Âu Mỹ",
+    "time": 12,
+    "difficulty": "Dễ",
+    "servings": 1,
+    "favorite": false,
+    "ingredients": [
+      "15 g bột cacao",
+      "200 ml sữa tươi",
+      "20 g sô cô la đen",
+      "1 thanh quế",
+      "10 ml mật ong"
+    ],
+    "instructions": "Đun ấm sữa với thanh quế, không để sôi. Cho bột cacao và sô cô la vào, khuấy đến khi tan hết. Thêm mật ong, rót ra cốc và rắc ít bột cacao lên mặt.",
+    "emoji": "☕",
+    "image": "assets/drinks/16-cacao-nong-que.webp"
+  }
+]
