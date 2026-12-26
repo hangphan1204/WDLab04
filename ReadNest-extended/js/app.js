@@ -97,14 +97,31 @@ function getProgress(book) {
 
 // Bìa sách: có ảnh thì hiện ảnh; ảnh lỗi thì lớp chữ cái phía dưới lộ ra
 function createCover(book) {
-  const image = book.cover
-    ? `<img src="${escapeHTML(book.cover)}" alt="Bìa sách ${escapeHTML(book.title)}" loading="lazy" data-cover>`
+  const entry = Object.hasOwn(COVER_CATALOG, book.cover) ? COVER_CATALOG[book.cover] : null;
+  const catalog = entry?.title === book.title ? entry : null;
+  const source = catalog
+    ? `https://covers.openlibrary.org/b/isbn/${catalog.isbn}-M.jpg?default=false`
+    : book.cover;
+  const image = source
+    ? `<img src="${escapeHTML(source)}" alt="Bìa sách ${escapeHTML(book.title)}" loading="lazy" data-cover
+        ${catalog ? `data-fallback="${escapeHTML(book.cover)}"` : ""}>`
     : "";
   return `
       <div class="cover" style="background:${escapeHTML(book.color)}">
         <span class="cover-initials">${escapeHTML(getInitials(book.title))}</span>
         ${image}
       </div>`;
+}
+
+// Bìa tham chiếu có thể thuộc bản dịch hoặc lần tái bản khác; không thay đổi dữ liệu đọc.
+function coverCredit(book) {
+  const entry = Object.hasOwn(COVER_CATALOG, book.cover) ? COVER_CATALOG[book.cover] : null;
+  if (entry?.title === book.title) {
+    return `<p class="cover-credit">Bìa tham chiếu: <a href="https://openlibrary.org/isbn/${entry.isbn}" target="_blank" rel="noopener noreferrer">Open Library · ISBN ${entry.isbn}</a>. Nếu ảnh không tải được, dùng bìa minh họa dự phòng.</p>`;
+  }
+  if (book.cover?.startsWith("https://covers.openlibrary.org/")) return '<p class="cover-credit">Bìa từ Open Library; quyền thuộc chủ sở hữu tương ứng.</p>';
+  if (book.cover?.startsWith("data:image/")) return '<p class="cover-credit">Ảnh bìa do người dùng chọn.</p>';
+  return "";
 }
 
 /* ---------- BƯỚC 09 · Tạo HTML cho MỘT cuốn sách (template literal) ---------- */
@@ -576,6 +593,7 @@ function renderDetail(book) {
           <dt>Đánh giá</dt><dd class="stars">${renderStars(book.rating)}</dd>
         </dl>
         <p>${escapeHTML(book.description || "Chưa có ghi chú.")}</p>
+        ${coverCredit(book)}
       </div>
     </div>
     ${createCollectionPicker(book)}

@@ -407,3 +407,7 @@ body[data-theme="dark"] .badge { background: #3b4e40; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+.cover img[data-fallback] { object-fit: contain; background: var(--card, #fff); }
+.cover-credit { font-size: .78rem; line-height: 1.55; overflow-wrap: anywhere; }
+.cover-credit a { color: inherit; text-decoration: underline; }

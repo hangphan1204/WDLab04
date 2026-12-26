@@ -446,7 +446,13 @@ function bindFeatureEvents() {
   byId("import-data").addEventListener("change", importData);
   // Ảnh bìa lỗi thì gỡ thẻ img để lộ chữ cái đầu; error không nổi bọt nên dùng capture
   document.addEventListener("error", (event) => {
-    if (event.target.matches?.("img[data-cover]")) event.target.remove();
+    const image = event.target;
+    if (!image.matches?.("img[data-cover]")) return;
+    if (image.dataset.fallback) {
+      const fallback = image.dataset.fallback;
+      delete image.dataset.fallback;
+      image.src = fallback;
+    } else image.remove();
   }, true);
 }
 
