@@ -294,8 +294,8 @@ function renderCategoryChart() {
   genreChart.innerHTML = entries.map(([category, count]) => {
     const percent = Math.round((count / books.length) * 100);
     return `<button type="button" class="genre-row" data-genre="${escapeHTML(category)}" aria-pressed="${filters.category === category}">
-      <div class="genre-name"><strong>${escapeHTML(category)}</strong><span>${count} cuốn · ${percent}%</span></div>
-      <div class="genre-track" role="img" aria-label="${escapeHTML(category)}: ${count} trên ${books.length} cuốn"><span style="width:${percent}%"></span></div>
+      <span class="genre-name"><strong>${escapeHTML(category)}</strong><span>${count} cuốn · ${percent}%</span></span>
+      <span class="genre-track" aria-hidden="true"><span style="width:${percent}%"></span></span>
     </button>`;
   }).join("");
 }

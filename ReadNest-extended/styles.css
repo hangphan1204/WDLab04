@@ -418,3 +418,5 @@ button.genre-row:focus-visible { outline:2px solid var(--green); outline-offset:
 
 #search-feedback { color:var(--muted); font-size:.75rem; white-space:nowrap; }
 #search-feedback[hidden] { display:none; }
+
+button.genre-row .genre-track { display:block; }

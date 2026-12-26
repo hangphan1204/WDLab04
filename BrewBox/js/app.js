@@ -380,7 +380,7 @@ function createSteps(text) {
 function recipeSource(recipe) {
   if (recipe.apiId) {
     const id = encodeURIComponent(String(recipe.apiId));
-    return `<p class="recipe-source"><a href="https://www.thecocktaildb.com/drink/${id}" target="_blank" rel="noopener noreferrer">Nguồn công thức: TheCocktailDB · ${escapeHTML(recipe.apiId)}</a>. Thời gian, độ khó và số ly là giá trị khởi tạo ước lượng, có thể sửa.</p>`;
+    return `<p class="recipe-source"><a href="https://www.thecocktaildb.com/api/json/v1/1/lookup.php?i=${id}" target="_blank" rel="noopener noreferrer">Nguồn công thức: TheCocktailDB · ${escapeHTML(recipe.apiId)}</a>. Thời gian, độ khó và số ly là giá trị khởi tạo ước lượng, có thể sửa.</p>`;
   }
   return '';
 }
