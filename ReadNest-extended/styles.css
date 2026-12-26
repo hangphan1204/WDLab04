@@ -411,3 +411,7 @@ body[data-theme="dark"] .badge { background: #3b4e40; color: var(--ink); }
 .cover img[data-fallback] { object-fit: contain; background: var(--card, #fff); }
 .cover-credit { font-size: .78rem; line-height: 1.55; overflow-wrap: anywhere; }
 .cover-credit a { color: inherit; text-decoration: underline; }
+
+button.genre-row { width:100%; text-align:left; font:inherit; color:inherit; background:transparent; border:1px solid transparent; border-radius:8px; cursor:pointer; padding:8px; }
+button.genre-row:hover, button.genre-row[aria-pressed="true"] { border-color:var(--green); }
+button.genre-row:focus-visible { outline:2px solid var(--green); outline-offset:2px; }

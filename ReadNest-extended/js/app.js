@@ -228,6 +228,7 @@ function clearFilters() {
   currentPage = 1;
   searchInput.value = "";
   categoryFilter.value = "all";
+  renderCategoryChart();
   collectionFilter.value = "all";
   sortSelect.value = "newest";
   statusFilter.querySelectorAll(".chip").forEach((chip) => {
@@ -289,10 +290,10 @@ function renderCategoryChart() {
   }
   genreChart.innerHTML = entries.map(([category, count]) => {
     const percent = Math.round((count / books.length) * 100);
-    return `<div class="genre-row">
+    return `<button type="button" class="genre-row" data-genre="${escapeHTML(category)}" aria-pressed="${filters.category === category}">
       <div class="genre-name"><strong>${escapeHTML(category)}</strong><span>${count} cuốn · ${percent}%</span></div>
       <div class="genre-track" role="img" aria-label="${escapeHTML(category)}: ${count} trên ${books.length} cuốn"><span style="width:${percent}%"></span></div>
-    </div>`;
+    </button>`;
   }).join("");
 }
 
@@ -457,7 +458,19 @@ statusFilter.addEventListener("click", (event) => {
 /* ---------- BƯỚC 17 · Sự kiện change trên select ---------- */
 categoryFilter.addEventListener("change", () => {
   filters.category = categoryFilter.value;
+  renderCategoryChart();
   resetPageAndRender();
+});
+
+// F9: biểu đồ cũng là bộ lọc, giữ đồng bộ với select thể loại.
+genreChart.addEventListener("click", (event) => {
+  const row = event.target.closest("button[data-genre]");
+  if (!row) return;
+  filters.category = filters.category === row.dataset.genre ? "all" : row.dataset.genre;
+  categoryFilter.value = filters.category;
+  renderCategoryChart();
+  resetPageAndRender();
+  document.querySelector("#shelf").scrollIntoView({ block: "start" });
 });
 
 sortSelect.addEventListener("change", () => {
