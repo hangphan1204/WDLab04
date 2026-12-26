@@ -15,6 +15,8 @@ const STATUS_LABELS = { want: "Muốn đọc", reading: "Đang đọc", done: "�
 const STATUS_ORDER = ["want", "reading", "done"];
 const COVER_COLORS = ["#b5562f", "#3d6bb3", "#4f7d4a", "#c98a1d", "#7a4f9a", "#2f7d78"];
 
+const SEARCH_DELAY = 300;
+let searchTimer;
 let currentPage = 1;                             // F6: trang hiện tại
 let undoSnapshot = null;                         // F7: cuốn vừa xóa + vị trí cũ
 let undoTimer;                                   // F7: bộ đếm riêng, không phụ thuộc toast
@@ -224,6 +226,7 @@ function resetPageAndRender() {
 
 // Đưa mọi bộ lọc và ô nhập về mặc định (dùng khi khôi phục và sau khi thêm sách)
 function clearFilters() {
+  cancelSearch();
   Object.assign(filters, { keyword: "", status: "all", category: "all", collection: "all", sort: "newest" });
   currentPage = 1;
   searchInput.value = "";
@@ -431,6 +434,7 @@ document.addEventListener("keydown", (event) => {
     searchInput.select();
   } else if (event.key === "Escape" && searchInput.value && (el === searchInput || !editing)) {
     event.preventDefault();
+    cancelSearch();
     searchInput.value = "";
     filters.keyword = "";
     resetPageAndRender();
@@ -438,10 +442,20 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-/* ---------- BƯỚC 15 · Sự kiện input: tìm kiếm ngay khi gõ ---------- */
-searchInput.addEventListener("input", (event) => {
-  filters.keyword = event.target.value;
-  resetPageAndRender();
+/* F4 · Debounce: đợi 300 ms sau lần nhập cuối trước khi render. */
+function cancelSearch() {
+  clearTimeout(searchTimer);
+  document.querySelector("#search-feedback").hidden = true;
+}
+searchInput.addEventListener("input", () => {
+  cancelSearch();
+  const feedback = document.querySelector("#search-feedback");
+  feedback.hidden = false;
+  searchTimer = setTimeout(() => {
+    filters.keyword = searchInput.value;
+    resetPageAndRender();
+    feedback.hidden = true;
+  }, SEARCH_DELAY);
 });
 
 /* ---------- BƯỚC 16 · Sự kiện click trên nhóm nút lọc (event delegation) ---------- */
