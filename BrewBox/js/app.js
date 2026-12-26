@@ -376,6 +376,23 @@ function createSteps(text) {
   return `<ol class="instructions">${steps.map((step) => `<li>${escapeHTML(step)}</li>`).join('')}</ol>`;
 }
 
+// Ghi rõ nguồn ảnh và giới hạn dữ liệu API trong chi tiết, không gắn giấy phép chưa xác minh.
+function recipeSource(recipe) {
+  if (recipe.apiId) {
+    const id = encodeURIComponent(String(recipe.apiId));
+    return `<p class="recipe-source"><a href="https://www.thecocktaildb.com/drink/${id}" target="_blank" rel="noopener noreferrer">Nguồn công thức: TheCocktailDB · ${escapeHTML(recipe.apiId)}</a>. Thời gian, độ khó và số ly là giá trị khởi tạo ước lượng, có thể sửa.</p>`;
+  }
+  return '';
+}
+function imageSource(recipe) {
+  const source = recipe.image || '';
+  if (/^assets\/drinks\//.test(source)) return 'Ảnh minh họa được tạo bằng công cụ AI, không phải ảnh chụp.';
+  if (source.startsWith('data:image/')) return 'Ảnh do người dùng chọn từ máy.';
+  if (source.startsWith('https://www.thecocktaildb.com/') || source.startsWith('https://thecocktaildb.com/')) return 'Ảnh do TheCocktailDB cung cấp; không mặc định là ảnh giấy phép tự do.';
+  if (/^https?:\/\//.test(source)) return 'Ảnh liên kết do người dùng cung cấp; cần kiểm tra quyền sử dụng.';
+  return source ? 'Ảnh cục bộ do người dùng cung cấp.' : 'Chưa có ảnh.';
+}
+
 function showDetail(id) {
   const recipe = findRecipe(id);
   if (!recipe) return;
@@ -389,6 +406,8 @@ function showDetail(id) {
         <span>${icon('gauge')}Độ khó: ${escapeHTML(recipe.difficulty)}</span>
         <span>${icon('globe')}${escapeHTML(recipe.cuisine)}</span>
       </div>
+      <p class="recipe-source">${escapeHTML(imageSource(recipe))}</p>
+      ${recipeSource(recipe)}
       <div class="detail-actions">
         <button type="button" class="btn dark" data-detail-shop="${recipe.id}">${icon('cart')}
           ${selected.has(recipe.id) ? 'Bỏ khỏi danh sách mua' : 'Mua nguyên liệu'}</button>
