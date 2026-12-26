@@ -10,7 +10,14 @@
     "status": "done",
     "rating": 5,
     "color": "#7c9a5b",
-    "description": "Hành trình trưởng thành của chú Dế Mèn qua những cuộc phiêu lưu và bài học về tình bạn."
+    "description": "Hành trình trưởng thành của chú Dế Mèn qua những cuộc phiêu lưu và bài học về tình bạn.",
+    "cover": "assets/covers/01-de-men-phieu-luu-ky.webp",
+    "journal": {
+      "start": "2026-01-05",
+      "finish": "2026-01-14",
+      "note": "Đọc lại vẫn thấy vui như hồi nhỏ.",
+      "quote": ""
+    }
   },
   {
     "id": 2,
@@ -23,7 +30,14 @@
     "status": "reading",
     "rating": 4,
     "color": "#d9a23b",
-    "description": "Câu chuyện tuổi thơ ở một làng quê miền Trung với tình anh em và những rung động đầu đời."
+    "description": "Câu chuyện tuổi thơ ở một làng quê miền Trung với tình anh em và những rung động đầu đời.",
+    "cover": "assets/covers/02-toi-thay-hoa-vang.webp",
+    "journal": {
+      "start": "2026-11-20",
+      "finish": "",
+      "note": "",
+      "quote": ""
+    }
   },
   {
     "id": 3,
@@ -36,7 +50,14 @@
     "status": "want",
     "rating": 0,
     "color": "#c0703f",
-    "description": "Chàng chăn cừu Santiago lên đường đi tìm kho báu và khám phá ý nghĩa của ước mơ."
+    "description": "Chàng chăn cừu Santiago lên đường đi tìm kho báu và khám phá ý nghĩa của ước mơ.",
+    "cover": "assets/covers/03-nha-gia-kim.webp",
+    "journal": {
+      "start": "",
+      "finish": "",
+      "note": "",
+      "quote": ""
+    }
   },
   {
     "id": 4,
@@ -49,7 +70,14 @@
     "status": "done",
     "rating": 4,
     "color": "#b34a4a",
-    "description": "Những nguyên tắc giao tiếp và ứng xử giúp tạo thiện cảm và thuyết phục người khác."
+    "description": "Những nguyên tắc giao tiếp và ứng xử giúp tạo thiện cảm và thuyết phục người khác.",
+    "cover": "assets/covers/04-dac-nhan-tam.webp",
+    "journal": {
+      "start": "2026-02-10",
+      "finish": "2026-03-02",
+      "note": "Hợp để đọc từng chương rồi thử áp dụng.",
+      "quote": ""
+    }
   },
   {
     "id": 5,
@@ -62,7 +90,14 @@
     "status": "reading",
     "rating": 5,
     "color": "#3d6bb3",
-    "description": "Thay đổi nhỏ mỗi ngày tạo nên kết quả lớn: cách xây thói quen tốt và bỏ thói quen xấu."
+    "description": "Thay đổi nhỏ mỗi ngày tạo nên kết quả lớn: cách xây thói quen tốt và bỏ thói quen xấu.",
+    "cover": "assets/covers/05-atomic-habits.webp",
+    "journal": {
+      "start": "2026-12-01",
+      "finish": "",
+      "note": "Ghi lại một thói quen nhỏ mỗi ngày.",
+      "quote": ""
+    }
   },
   {
     "id": 6,
@@ -75,7 +110,14 @@
     "status": "reading",
     "rating": 4,
     "color": "#2f7d78",
-    "description": "Cách đặt tên, viết hàm và tổ chức mã nguồn để code dễ đọc, dễ sửa và dễ kiểm thử."
+    "description": "Cách đặt tên, viết hàm và tổ chức mã nguồn để code dễ đọc, dễ sửa và dễ kiểm thử.",
+    "cover": "assets/covers/06-clean-code.webp",
+    "journal": {
+      "start": "2026-10-15",
+      "finish": "",
+      "note": "",
+      "quote": ""
+    }
   },
   {
     "id": 7,
@@ -88,7 +130,14 @@
     "status": "want",
     "rating": 0,
     "color": "#e0b43a",
-    "description": "Giáo trình JavaScript từ cơ bản tới nâng cao, kèm nhiều bài tập và dự án nhỏ."
+    "description": "Giáo trình JavaScript từ cơ bản tới nâng cao, kèm nhiều bài tập và dự án nhỏ.",
+    "cover": "assets/covers/07-eloquent-javascript.webp",
+    "journal": {
+      "start": "",
+      "finish": "",
+      "note": "",
+      "quote": ""
+    }
   },
   {
     "id": 8,
@@ -101,7 +150,14 @@
     "status": "done",
     "rating": 5,
     "color": "#8a6d4f",
-    "description": "Hành trình của loài người từ thời săn bắt hái lượm tới xã hội hiện đại."
+    "description": "Hành trình của loài người từ thời săn bắt hái lượm tới xã hội hiện đại.",
+    "cover": "assets/covers/08-sapiens.webp",
+    "journal": {
+      "start": "2026-04-01",
+      "finish": "2026-05-12",
+      "note": "Góc nhìn rộng, nhiều đoạn phải dừng lại suy nghĩ.",
+      "quote": ""
+    }
   },
   {
     "id": 9,
@@ -114,7 +170,14 @@
     "status": "want",
     "rating": 0,
     "color": "#3b3f6b",
-    "description": "Vũ trụ, lỗ đen và thời gian được giải thích cho người đọc phổ thông."
+    "description": "Vũ trụ, lỗ đen và thời gian được giải thích cho người đọc phổ thông.",
+    "cover": "assets/covers/09-luoc-su-thoi-gian.webp",
+    "journal": {
+      "start": "",
+      "finish": "",
+      "note": "",
+      "quote": ""
+    }
   },
   {
     "id": 10,
@@ -127,6 +190,113 @@
     "status": "done",
     "rating": 3,
     "color": "#5d8a3a",
-    "description": "Hai cách nhìn khác nhau về tiền bạc, tài sản và tư duy tài chính cá nhân."
+    "description": "Hai cách nhìn khác nhau về tiền bạc, tài sản và tư duy tài chính cá nhân.",
+    "cover": "assets/covers/10-cha-giau-cha-ngheo.webp",
+    "journal": {
+      "start": "2026-06-03",
+      "finish": "2026-06-20",
+      "note": "Dễ đọc, nhưng cần đối chiếu thêm nguồn khác.",
+      "quote": ""
+    }
+  },
+  {
+    "id": 11,
+    "title": "Đất rừng phương Nam",
+    "author": "Đoàn Giỏi",
+    "category": "Văn học",
+    "year": 1957,
+    "pages": 304,
+    "pagesRead": 304,
+    "status": "done",
+    "rating": 5,
+    "color": "#2f6b4f",
+    "description": "Chuyến phiêu lưu của cậu bé An giữa thiên nhiên và con người miền Tây Nam Bộ.",
+    "cover": "assets/covers/11-dat-rung-phuong-nam.webp",
+    "journal": {
+      "start": "2026-08-08",
+      "finish": "2026-08-25",
+      "note": "Tả cảnh sông nước rất sống động.",
+      "quote": ""
+    }
+  },
+  {
+    "id": 12,
+    "title": "Cây cam ngọt của tôi",
+    "author": "José Mauro de Vasconcelos",
+    "category": "Văn học",
+    "year": 1968,
+    "pages": 244,
+    "pagesRead": 96,
+    "status": "reading",
+    "rating": 4,
+    "color": "#c8742c",
+    "description": "Tuổi thơ nghèo khó của cậu bé Zezé và người bạn đặc biệt là một cây cam.",
+    "cover": "assets/covers/12-cay-cam-ngot.webp",
+    "journal": {
+      "start": "2026-12-10",
+      "finish": "",
+      "note": "",
+      "quote": ""
+    }
+  },
+  {
+    "id": 13,
+    "title": "Tâm lý học về tiền",
+    "author": "Morgan Housel",
+    "category": "Kinh tế",
+    "year": 2020,
+    "pages": 256,
+    "pagesRead": 0,
+    "status": "want",
+    "rating": 0,
+    "color": "#8a7a3c",
+    "description": "Những câu chuyện ngắn cho thấy cách ta cư xử với tiền quan trọng hơn kiến thức tài chính.",
+    "cover": "assets/covers/13-tam-ly-hoc-ve-tien.webp",
+    "journal": {
+      "start": "",
+      "finish": "",
+      "note": "",
+      "quote": ""
+    }
+  },
+  {
+    "id": 14,
+    "title": "Tư duy nhanh và chậm",
+    "author": "Daniel Kahneman",
+    "category": "Tâm lý",
+    "year": 2011,
+    "pages": 499,
+    "pagesRead": 0,
+    "status": "want",
+    "rating": 0,
+    "color": "#6a4c7d",
+    "description": "Hai hệ thống tư duy và những sai lệch khiến con người ra quyết định thiếu hợp lý.",
+    "cover": "assets/covers/14-tu-duy-nhanh-va-cham.webp",
+    "journal": {
+      "start": "",
+      "finish": "",
+      "note": "",
+      "quote": ""
+    }
+  },
+  {
+    "id": 15,
+    "title": "Súng, vi trùng và thép",
+    "author": "Jared Diamond",
+    "category": "Lịch sử",
+    "year": 1997,
+    "pages": 480,
+    "pagesRead": 0,
+    "status": "want",
+    "rating": 0,
+    "color": "#8b3b32",
+    "description": "Vì sao các xã hội trên thế giới phát triển theo những con đường rất khác nhau.",
+    "cover": "assets/covers/15-sung-vi-trung-va-thep.webp",
+    "journal": {
+      "start": "",
+      "finish": "",
+      "note": "",
+      "quote": ""
+    }
   }
 ]

@@ -4,12 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ReadNest — Ứng dụng quản lý tủ sách cá nhân bằng JavaScript">
-  <title>ReadNest | Tủ sách của tôi</title>
+  <title>ReadNest Extended | Góc đọc của tôi</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23244736'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='%23f5dce5'>R</text></svg>">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <!-- defer: tải song song, chạy sau khi HTML đã dựng xong DOM -->
   <script src="js/app.js" defer></script>
+  <script src="js/features.js" defer></script>
 </head>
 <body>
+  <!-- Bộ icon nét mảnh dùng chung, gọi bằng <use href="#i-tên"> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500zM4 20.500A2.500 2.500 0 0 0 6.500 21H20v-3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".8"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.500 6.500a1 1 0 0 1 1-1H9l2 2.500h8.500a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.500 5.200 5.700.8-4.100 4 1 5.700L12 17l-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7.500 9L12 4.500 16.500 9M5 20h14"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.200-5.100M5 4v4h4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.500 7V4.500h5V7M7 7l.8 12.500h8.400L17 7"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.500"/><circle cx="9" cy="10" r="1.500"/><path d="M5 17l5-4 3 2.500 3-3 4 4"/></symbol>
+  </svg>
   <div class="app">
     <!-- ===== SIDEBAR ===== -->
     <aside class="sidebar">
@@ -18,15 +40,19 @@
         <span>read<b>nest</b><small>BOOK MANAGER</small></span>
       </a>
       <nav class="nav-links" aria-label="Điều hướng">
-        <a href="#overview">▤ Tổng quan</a>
-        <a href="#shelf">▦ Tủ sách</a>
-        <a href="#book-form-section">＋ Thêm sách</a>
-        <a href="#explore">⌕ Khám phá API</a>
+        <a href="#overview"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg> Tổng quan</a>
+        <a href="#shelf"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Tủ sách</a>
+        <a href="#collections"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> Bộ sưu tập</a>
+        <a href="#insights"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg> Thống kê</a>
+        <a href="#journal"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg> Nhật ký đọc</a>
+        <a href="#book-form-section"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Thêm sách</a>
+        <a href="#explore"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Khám phá</a>
+        <a href="#backup"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Sao lưu</a>
       </nav>
       <div class="sidebar-note">
         <strong>Dữ liệu lưu ở đâu?</strong>
         <p>Lần đầu tải từ <code>data/books.json</code>, sau đó lưu trong <code>localStorage</code> của trình duyệt.</p>
-        <button class="btn btn-ghost btn-small" id="reset-data" type="button">↺ Khôi phục dữ liệu gốc</button>
+        <a class="btn btn-ghost btn-small" href="#backup">Sao lưu, khôi phục</a>
       </div>
     </aside>
 
@@ -35,27 +61,50 @@
       <header class="topbar">
         <div>
           <span class="overline">TỦ SÁCH CÁ NHÂN</span>
-          <h1>Xin chào, bạn đọc!</h1>
+          <h1>Mỗi trang sách, một hành trình.</h1>
         </div>
-        <label class="search">
-          <span aria-hidden="true">⌕</span>
-          <input id="search-input" type="search" placeholder="Tìm theo tên sách hoặc tác giả…" autocomplete="off">
-        </label>
+        <div class="topbar-tools">
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="search-input" type="search" placeholder="Tìm tên sách hoặc tác giả… (/)" autocomplete="off">
+          </label>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" title="Đổi giao diện sáng / tối">Chế độ tối</button>
+        </div>
       </header>
 
       <!-- Thống kê: số liệu do JavaScript tính và điền vào -->
       <section class="stats" id="overview" aria-label="Thống kê">
-        <div class="stat"><span class="stat-icon s1">▦</span><div><strong id="stat-total">0</strong><p>Tổng số sách</p></div></div>
-        <div class="stat"><span class="stat-icon s2">◔</span><div><strong id="stat-reading">0</strong><p>Đang đọc</p></div></div>
-        <div class="stat"><span class="stat-icon s3">✓</span><div><strong id="stat-done">0</strong><p>Đã đọc xong</p></div></div>
-        <div class="stat"><span class="stat-icon s4">★</span><div><strong id="stat-rating">0</strong><p>Điểm trung bình</p></div></div>
+        <div class="stat"><span class="stat-icon s1"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><div><strong id="stat-total">0</strong><p>Tổng số sách</p></div></div>
+        <div class="stat"><span class="stat-icon s2"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><div><strong id="stat-reading">0</strong><p>Đang đọc</p></div></div>
+        <div class="stat"><span class="stat-icon s3"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong id="stat-done">0</strong><p>Đã đọc xong</p></div></div>
+        <div class="stat"><span class="stat-icon s4"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span><div><strong id="stat-rating">0</strong><p>Điểm trung bình</p></div></div>
       </section>
+
+      <!-- Mục tiêu đọc và gợi ý sách -->
+      <div class="duo">
+        <section class="panel goal" id="goal" aria-labelledby="goal-title">
+          <h2 id="goal-title">Mục tiêu đọc <span id="goal-year"></span></h2>
+          <div class="goal-numbers"><strong id="goal-done">0</strong><span>/ <span id="goal-target">12</span> cuốn</span><em id="goal-percent">0%</em></div>
+          <div class="goal-track" id="goal-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ mục tiêu đọc sách"><span></span></div>
+          <p class="goal-message" id="goal-message"></p>
+          <form class="inline-form" id="goal-form" novalidate>
+            <label for="goal-input">Đặt mục tiêu (cuốn/năm)</label>
+            <input id="goal-input" type="number" min="1" max="365" step="1" inputmode="numeric">
+            <button class="btn btn-primary" type="submit">Lưu</button>
+          </form>
+          <small class="error" id="goal-error" role="alert"></small>
+        </section>
+        <section class="panel" id="recommend" aria-labelledby="recommend-title">
+          <h2 id="recommend-title">Nên đọc gì tiếp theo?</h2>
+          <p class="muted" id="recommend-reason"></p>
+          <div class="recommend-list" id="recommend-list"></div>
+        </section>
+      </div>
 
       <!-- Tủ sách -->
       <section class="panel" id="shelf">
         <div class="section-head">
           <div>
-            <span class="overline">TỦ SÁCH</span>
             <h2>Sách của tôi <span class="count-badge" id="result-count">0 cuốn</span></h2>
           </div>
           <a class="btn btn-primary" href="#book-form-section">＋ Thêm sách</a>
@@ -72,6 +121,9 @@
             <select id="category-filter" aria-label="Lọc theo thể loại">
               <option value="all">Mọi thể loại</option>
             </select>
+            <select id="collection-filter" aria-label="Lọc theo bộ sưu tập">
+              <option value="all">Mọi bộ sưu tập</option>
+            </select>
             <select id="sort-select" aria-label="Sắp xếp">
               <option value="newest">Mới thêm gần đây</option>
               <option value="title">Tên sách A → Z</option>
@@ -81,17 +133,57 @@
           </div>
         </div>
 
+        <p class="feature-hint">Mẹo: nhấn <kbd>/</kbd> để tìm nhanh, <kbd>Esc</kbd> để xóa tìm kiếm. Sách đang đọc có ô nhập số trang ngay trên thẻ.</p>
         <!-- Vùng trạng thái: đang tải / lỗi / không có kết quả -->
         <div class="state" id="state-box" hidden></div>
         <!-- Khung rỗng: JavaScript render các card sách vào đây -->
         <div class="book-grid" id="book-grid" aria-live="polite"></div>
+        <nav class="pagination" id="pagination" aria-label="Phân trang tủ sách" hidden>
+          <button type="button" id="page-prev" class="btn btn-ghost">← Trước</button>
+          <span class="page-summary" id="page-summary" aria-live="polite"></span>
+          <button type="button" id="page-next" class="btn btn-ghost">Sau →</button>
+        </nav>
+      </section>
+
+      <!-- Bộ sưu tập cá nhân -->
+      <section class="panel" id="collections">
+        <div class="section-head">
+          <div><h2>Bộ sưu tập của tôi</h2>
+          <p>Gom sách theo nhu cầu riêng. Mở <strong>Chi tiết</strong> của một cuốn để thêm vào bộ sưu tập.</p></div>
+        </div>
+        <form class="inline-form" id="collection-form" novalidate>
+          <label for="collection-name" id="collection-label">Tên bộ sưu tập mới</label>
+          <input id="collection-name" type="text" maxlength="40" placeholder="VD: Đọc dịp Tết" autocomplete="off">
+          <button class="btn btn-primary" type="submit" id="collection-submit">Tạo bộ sưu tập</button>
+          <button class="btn btn-ghost" type="button" id="collection-cancel" hidden>Hủy</button>
+        </form>
+        <small class="error" id="collection-error" role="alert"></small>
+        <div class="collection-list" id="collection-list"></div>
+      </section>
+
+      <section class="panel" id="insights">
+        <div class="section-head">
+          <div><h2>Thống kê đọc sách</h2>
+          <p>Số liệu được tính lại từ danh sách hiện có, kể cả sau khi thêm, xóa hoặc hoàn tác.</p></div>
+        </div>
+        <dl class="reading-stats" id="reading-stats"></dl>
+        <h3 class="sub-title">Thể loại trên kệ</h3>
+        <div class="genre-chart" id="genre-chart" aria-live="polite"></div>
+      </section>
+
+      <!-- Nhật ký đọc sách -->
+      <section class="panel" id="journal">
+        <div class="section-head">
+          <div><h2>Nhật ký đọc</h2>
+          <p>Cảm nhận, câu trích dẫn và ngày đọc của từng cuốn.</p></div>
+        </div>
+        <div class="journal-list" id="journal-list"></div>
       </section>
 
       <!-- Form thêm / sửa sách -->
       <section class="panel" id="book-form-section">
         <div class="section-head">
           <div>
-            <span class="overline">NHẬP LIỆU</span>
             <h2 id="form-title">Thêm sách mới</h2>
             <p>Dữ liệu được JavaScript kiểm tra trước khi thêm vào tủ sách.</p>
           </div>
@@ -118,6 +210,9 @@
                 <option>Công nghệ</option>
                 <option>Khoa học</option>
                 <option>Kinh tế</option>
+                <option>Tâm lý</option>
+                <option>Lịch sử</option>
+                <option>Khác</option>
               </select>
               <small class="error" data-error-for="category"></small>
             </div>
@@ -146,6 +241,20 @@
               <textarea id="description" name="description" rows="3" maxlength="200" placeholder="Vài dòng cảm nhận…"></textarea>
               <small class="hint"><span id="desc-count">0</span>/200 ký tự</small>
             </div>
+            <div class="field field-wide">
+              <span class="field-title">Ảnh bìa</span>
+              <input type="hidden" name="cover" id="cover">
+              <div class="cover-field">
+                <div class="cover-preview" id="cover-preview" aria-live="polite"></div>
+                <div class="cover-tools">
+                  <label class="btn btn-ghost file-btn"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg> Chọn ảnh từ máy<input type="file" id="cover-file" accept="image/png,image/jpeg,image/webp"></label>
+                  <button class="btn btn-ghost" type="button" id="cover-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Tìm bìa trên Open Library</button>
+                  <button class="btn btn-ghost" type="button" id="cover-remove"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg> Bỏ ảnh</button>
+                  <small class="hint" id="cover-status" role="status">Ảnh PNG, JPG hoặc WebP, tối đa 10 MB. Ảnh được thu nhỏ trước khi lưu.</small>
+                  <div class="cover-options" id="cover-options"></div>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="form-actions">
             <button class="btn btn-primary" type="submit" id="submit-btn">＋ Thêm vào tủ sách</button>
@@ -158,7 +267,6 @@
       <section class="panel" id="explore">
         <div class="section-head">
           <div>
-            <span class="overline">PUBLIC API</span>
             <h2>Khám phá sách trên Open Library</h2>
             <p>Gọi API thật qua Internet bằng <code>fetch</code>, rồi thêm sách vào tủ chỉ với một cú bấm.</p>
           </div>
@@ -171,7 +279,20 @@
         <ul class="explore-list" id="explore-list"></ul>
       </section>
 
-      <footer class="footer">ReadNest · WDLab04 — JavaScript, DOM, Events &amp; API</footer>
+      <!-- Sao lưu dữ liệu -->
+      <section class="panel" id="backup">
+        <div class="section-head">
+          <div><h2>Sao lưu và khôi phục</h2>
+          <p>File JSON gồm sách, nhật ký, ảnh bìa, bộ sưu tập và mục tiêu đọc.</p></div>
+        </div>
+        <div class="backup-actions">
+          <button class="btn btn-primary" type="button" id="export-data"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Xuất file JSON</button>
+          <label class="btn btn-ghost file-btn"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg> Nhập file JSON<input type="file" id="import-data" accept="application/json,.json"></label>
+          <button class="btn btn-ghost" id="reset-data" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg> Khôi phục dữ liệu gốc</button>
+        </div>
+      </section>
+
+      <footer class="footer">ReadNest Extended · WDLab04 · Phan Ngọc Minh Hằng</footer>
     </main>
   </div>
 
@@ -182,6 +303,6 @@
   </dialog>
 
   <!-- Thông báo nhỏ -->
-  <div class="toast" id="toast" role="status" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" popover="manual" hidden></div>
 </body>
 </html>
