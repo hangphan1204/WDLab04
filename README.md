@@ -1,6 +1,6 @@
 # WD-Lab04 – Phan Ngọc Minh Hằng (23110081)
 
-Hai ứng dụng HTML/CSS/Vanilla JavaScript: **ReadNest Extended** và **BrewBox**. `ReadNest/` giữ nguyên bốn file source của Instruction để chạy so sánh; không phải ứng dụng thứ ba cần chấm.
+Hai ứng dụng HTML/CSS/Vanilla JavaScript: **ReadNest Studio** và **BrewBox**. `ReadNest/` giữ nguyên bốn file source của Instruction để chạy so sánh; không phải ứng dụng thứ ba cần chấm.
 
 ## Chạy bằng Python (Windows)
 
@@ -8,21 +8,21 @@ Mở thư mục này trong VS Code. Mở ba terminal PowerShell riêng tại th�
 
 ```powershell
 py -m http.server 5502 --bind 127.0.0.1 --directory ReadNest
-py -m http.server 5501 --bind 127.0.0.1 --directory ReadNest-extended
+py -m http.server 5501 --bind 127.0.0.1 --directory ReadNest-Studio
 py -m http.server 5500 --bind 127.0.0.1 --directory BrewBox
 ```
 
 Mỗi dòng chạy trong một terminal riêng. Nếu `py` không có, thử `python`. Mở trình duyệt:
 
 - Bản gốc: http://localhost:5502/
-- ReadNest Extended: http://localhost:5501/
+- ReadNest Studio: http://localhost:5501/
 - BrewBox: http://localhost:5500/
 
 Có thể dùng Live Server (mỗi bản ReadNest cần origin riêng vì cùng khóa `readnest.books`). Không mở bằng file://. Nếu dùng XAMPP, có thể chạy hai bản ReadNest qua hai hostname localhost và 127.0.0.1, hoặc sao lưu/xóa riêng localStorage trước khi chụp. Với dữ liệu đã dùng, sao lưu JSON trước khi khôi phục mẫu.
 
 ## Bản cập nhật
 
-- Bìa tham chiếu 15 đầu sách được liên kết qua Open Library Covers API theo ISBN. Bản dịch/tái bản có thể khác số trang trong dữ liệu mẫu. Không nhúng file bìa xuất bản vào repo; giữ bìa tự thiết kế khi mất mạng hoặc ảnh không có. Xem `ReadNest-extended/NGUON-BIA-SACH.md`.
+- Bìa tham chiếu 15 đầu sách được liên kết qua Open Library Covers API theo ISBN. Bản dịch/tái bản có thể khác số trang trong dữ liệu mẫu. Không nhúng file bìa xuất bản vào repo; giữ bìa tự thiết kế khi mất mạng hoặc ảnh không có. Xem `ReadNest-Studio/NGUON-BIA-SACH.md`.
 - F4: debounce 300 ms, báo đang tìm, Esc hủy lượt chờ.
 - F9: chọn thanh biểu đồ để lọc thể loại, bấm lại để bỏ lọc.
 - BrewBox: kiểm tra số ly 1–10 và tên trùng khi thêm/sửa bằng form, ghi nguồn ảnh và nguồn dữ liệu API ở chi tiết. 16 ảnh mẫu hiện vẫn là ảnh minh họa tạo bằng AI, không ghi là ảnh thật.

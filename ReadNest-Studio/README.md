@@ -1,10 +1,10 @@
-# ReadNest Extended | WDLab04, Phần 1
+# ReadNest Studio | WDLab04, Phần 1
 
 Mở rộng từ source ReadNest của tài liệu Instruction, chỉ dùng HTML, CSS và JavaScript thuần.
 
 ## Chạy
 
-1. Mở thư mục `ReadNest-extended` bằng VS Code, chuột phải `index.html` → **Open with Live Server**.
+1. Mở thư mục `ReadNest-Studio` bằng VS Code, chuột phải `index.html` → **Open with Live Server**.
 2. Địa chỉ phải bắt đầu bằng `http://127.0.0.1:...` hoặc `http://localhost:...` (không mở `file://`).
 3. Nếu trình duyệt từng chạy bản cũ, bấm **Khôi phục dữ liệu gốc** để thấy đủ 15 cuốn. Nên **Xuất file JSON** trước nếu muốn giữ dữ liệu.
 

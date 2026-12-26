@@ -1,5 +1,5 @@
-/* Kiểm thử tự động ReadNest Extended bằng trình duyệt Chromium thật qua HTTP.
-   1) cd ReadNest-extended && python -m http.server 5501
+/* Kiểm thử tự động ReadNest Studio bằng trình duyệt Chromium thật qua HTTP.
+   1) cd ReadNest-Studio && python -m http.server 5501
    2) (cửa sổ khác) npm i playwright && npx playwright install chromium
    3) node kiem-thu/readnest.test.js
    localStorage và books.json là thật. Các ca ghi [API giả lập] và ca 404 / mất mạng chặn request có chủ đích. */

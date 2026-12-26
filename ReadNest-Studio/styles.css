@@ -144,7 +144,7 @@ output { color: var(--accent); font-weight: 700; }
 }
 
 /* =============================================================
-   PHẦN 1 — ReadNest Extended / bổ sung F1, F2, F3, F6, F7, F9
+   PHẦN 1 — ReadNest Studio / bổ sung F1, F2, F3, F6, F7, F9
    Hồng phấn + xanh lá cho chế độ sáng; đối màu khi chọn chế độ tối.
    ============================================================= */
 .sidebar { background: #244736; }
