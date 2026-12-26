@@ -42,3 +42,7 @@ Không mở bằng `file://` vì trình duyệt chặn `fetch('data/recipes.json
 ## Kiểm thử
 
 `node kiem-thu/brewbox.test.js` (hướng dẫn ở đầu file).
+
+## Cập nhật phiên bản này
+
+Kiểm tra tên trùng khi lưu form, số ly 1–10; chi tiết ghi nguồn ảnh và nguồn công thức API.

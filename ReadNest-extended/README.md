@@ -37,3 +37,7 @@ Mở rộng từ source ReadNest của tài liệu Instruction, chỉ dùng HTML
 ## Kiểm thử
 
 `node kiem-thu/readnest.test.js` (hướng dẫn ở đầu file).
+
+## Cập nhật phiên bản này
+
+Bìa tham chiếu ISBN với fallback cục bộ, F4 debounce, F9 lọc từ biểu đồ. Xem `NGUON-BIA-SACH.md`.
