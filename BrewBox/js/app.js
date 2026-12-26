@@ -490,6 +490,7 @@ function validateRecipe(data) {
     errors.time = 'Thời gian phải là số nguyên từ 1 đến 1440 phút.';
   }
   if (!DIFFICULTIES.includes(data.difficulty)) errors.difficulty = 'Hãy chọn độ khó.';
+  if (!Number.isInteger(data.servings) || data.servings < 1 || data.servings > 10) errors.servings = 'Số ly phải từ 1 đến 10.';
   if (data.ingredients.length === 0) errors.ingredients = 'Nhập ít nhất một nguyên liệu.';
   if (data.image !== '' && !/^(https?:\/\/|assets\/|data:image\/)/.test(data.image)) {
     errors.image = 'Đường dẫn phải bắt đầu bằng http://, https:// hoặc assets/.';
@@ -501,6 +502,9 @@ function saveRecipe(event) {
   event.preventDefault();
   const data = readForm();
   const errors = validateRecipe(data);
+  if (!errors.name && recipes.some((recipe) => recipe.id !== data.id && normalizeText(recipe.name) === normalizeText(data.name))) {
+    errors.name = 'Sổ tay đã có đồ uống trùng tên.';
+  }
   showErrors(errors);
   if (Object.keys(errors).length > 0) {
     $('#recipe-form .invalid').focus(); // đưa con trỏ tới ô sai đầu tiên
